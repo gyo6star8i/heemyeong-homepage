@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="교육공학 박사 이희명의 강사 소개, 주요 강의 내용, 게시판, 출강 요청 안내 페이지입니다." />
+<link rel="icon" href="data:," />
+<title>교육공학 박사 이희명</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+  /* IBM Carbon design tokens (from DESIGN-ibm.md) */
+  :root{
+    --primary:#0f62fe; --on-primary:#ffffff;
+    --ink:#161616; --ink-muted:#525252; --ink-subtle:#8c8c8c;
+    --canvas:#ffffff; --surface-1:#f4f4f4; --surface-2:#e0e0e0;
+    --inverse-canvas:#161616; --inverse-surface-1:#262626;
+    --inverse-ink:#ffffff; --inverse-ink-muted:#c6c6c6;
+    --hairline:#e0e0e0; --hairline-strong:#161616;
+    --blue-60:#0043ce; --blue-80:#002d9c; --blue-hover:#0050e6;
+    --error:#da1e28; --success:#24a148;
+    --section:96px; --container:1312px; --gutter:32px;
+  }
+  *{box-sizing:border-box;border-radius:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    margin:0;background:var(--canvas);color:var(--ink);
+    font-family:"IBM Plex Sans KR","IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.5;letter-spacing:.16px;
+    word-break:keep-all;overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  a{color:var(--primary);text-decoration:none}
+  a:hover{color:var(--blue-60);text-decoration:underline}
+  :focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  .wrap{max-width:var(--container);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+  section{scroll-margin-top:64px}
+  .section{padding:var(--section) 0}
+  .band{background:var(--surface-1)}
+  .eyebrow{font-size:14px;line-height:1.29;color:var(--ink-muted);margin:0 0 16px}
+  h1,h2,h3{margin:0;font-weight:300}
+  h2{font-size:42px;line-height:1.2;letter-spacing:0}
+  .lead{font-size:18px;line-height:1.5;color:var(--ink-muted);max-width:720px;margin:16px 0 0}
+  .section-head{margin-bottom:48px}
+
+  /* Buttons — Carbon: square, 12px 16px padding, 48px touch height */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 16px;border:1px solid transparent;
+    font:inherit;font-size:14px;line-height:1.29;letter-spacing:.16px;
+    cursor:pointer;text-align:center;background:var(--canvas);color:var(--ink);
+  }
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:var(--primary);color:var(--on-primary)}
+  .btn-primary:hover{background:var(--blue-hover);color:var(--on-primary)}
+  .btn-primary:active{background:var(--blue-80)}
+  .btn-secondary{background:var(--ink);color:var(--inverse-ink)}
+  .btn-secondary:hover{background:var(--inverse-surface-1);color:var(--inverse-ink)}
+  .btn-tertiary{background:var(--canvas);color:var(--primary);border-color:var(--primary)}
+  .btn-tertiary:hover{background:var(--primary);color:var(--on-primary)}
+  .btn-ghost{background:transparent;color:var(--primary);padding-left:0}
+  .btn-ghost:hover{color:var(--blue-60);text-decoration:underline}
+  .btn-danger{background:var(--error);color:#fff}
+  .btn[disabled]{background:var(--surface-2);color:var(--ink-subtle);cursor:not-allowed;border-color:transparent}
+
+  /* Top navigation */
+  .topnav{
+    position:sticky;top:0;z-index:50;background:var(--canvas);
+    border-bottom:1px solid var(--hairline);
+  }
+  .topnav-inner{display:flex;align-items:stretch;justify-content:space-between;min-height:48px}
+  .brand{
+    display:flex;align-items:center;gap:12px;color:var(--ink);
+    font-size:16px;font-weight:600;letter-spacing:.16px;padding:12px 0;min-height:48px;
+  }
+  .brand:hover{color:var(--ink);text-decoration:none}
+  .brand-mark{width:16px;height:16px;background:var(--primary);flex:none}
+  .brand small{font-weight:400;color:var(--ink-muted);font-size:14px}
+  .nav-links{display:flex;align-items:stretch;gap:0;margin:0;padding:0;list-style:none}
+  .nav-links a{
+    display:flex;align-items:center;padding:12px 16px;min-height:48px;
+    color:var(--ink);font-size:14px;line-height:1.29;
+  }
+  .nav-links a:hover{background:var(--surface-1);color:var(--ink);text-decoration:none}
+  .nav-links a.nav-cta{background:var(--primary);color:var(--on-primary);margin-left:16px;padding-left:16px;padding-right:16px}
+  .nav-links a.nav-cta:hover{background:var(--blue-hover);color:var(--on-primary)}
+  .hamburger{
+    display:none;background:var(--canvas);border:0;border-left:1px solid var(--hairline);
+    width:48px;min-height:48px;cursor:pointer;padding:0;
+    flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  }
+  .hamburger span{display:block;width:20px;height:2px;background:var(--ink)}
+  .mobile-menu{display:none;border-top:1px solid var(--hairline);background:var(--canvas)}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{
+    display:flex;align-items:center;min-height:48px;padding:12px var(--gutter);
+    color:var(--ink);font-size:16px;border-bottom:1px solid var(--hairline);
+  }
+  .mobile-menu a:last-child{border-bottom:0}
+  .mobile-menu a:hover{background:var(--surface-1);text-decoration:none;color:var(--ink)}
+
+  /* Hero */
+  .hero{padding:96px 0 96px;border-bottom:1px solid var(--hairline)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+  .hero h1{font-size:76px;line-height:1.17;letter-spacing:-.5px}
+  .hero h1{font-weight:300}
+  .hero-sub{font-size:20px;line-height:1.4;color:var(--ink-muted);margin:32px 0 0;max-width:640px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px}
+  .hero-actions .btn{min-width:180px;justify-content:space-between}
+  .hero-panel{background:var(--surface-1);padding:32px}
+  .hero-panel-title{font-size:14px;color:var(--ink-muted);margin:0 0 24px}
+  .fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+  .fact{background:var(--canvas);padding:24px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .fact-key{font-size:32px;font-weight:300;line-height:1.25;color:var(--primary)}
+  .fact-label{font-size:14px;line-height:1.29;color:var(--ink)}
+  .fact-label span{display:block;color:var(--ink-muted);margin-top:4px}
+  .hero-note{font-size:14px;color:var(--ink-muted);margin:24px 0 0;line-height:1.5}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:start}
+  .profile-card{border:1px solid var(--hairline);padding:32px;background:var(--canvas)}
+  .profile-name{font-size:32px;font-weight:400;line-height:1.25}
+  .profile-role{color:var(--ink-muted);margin:8px 0 0;font-size:16px}
+  .profile-desc{margin:24px 0 0;color:var(--ink)}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+  .tag{background:var(--surface-1);color:var(--ink);font-size:12px;line-height:1.33;letter-spacing:.32px;padding:6px 12px;min-height:28px;display:inline-flex;align-items:center}
+  .profile-facts{margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--hairline)}
+  .profile-facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--hairline);font-size:14px}
+  .profile-facts .k{color:var(--ink-muted)}
+  .profile-facts .v{font-weight:600;text-align:right}
+  .book-tile{margin-top:32px;background:var(--surface-1);padding:32px}
+  .book-tile .eyebrow{margin-bottom:12px}
+  .book-title{font-size:24px;font-weight:400;line-height:1.33}
+  .book-meta{font-size:14px;color:var(--ink-muted);margin:8px 0 0}
+  .book-desc{margin:16px 0 0}
+  .timeline{margin:0;padding:0;list-style:none;border-top:1px solid var(--hairline)}
+  .timeline li{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--hairline)}
+  .timeline .when{font-size:14px;font-weight:600;color:var(--primary);line-height:1.5}
+  .timeline .what{font-size:20px;font-weight:400;line-height:1.4}
+  .timeline .detail{color:var(--ink-muted);margin:4px 0 0;font-size:14px;line-height:1.5}
+
+  /* Lecture cards */
+  .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+  .lecture-card{background:var(--canvas);padding:32px;display:flex;flex-direction:column;min-height:100%}
+  .lecture-card:hover{background:var(--surface-1)}
+  .lecture-num{font-size:14px;color:var(--ink-muted);margin:0 0 24px;display:flex;justify-content:space-between;gap:16px}
+  .lecture-num .cat{color:var(--primary);font-weight:600}
+  .lecture-title{font-size:24px;font-weight:400;line-height:1.33}
+  .lecture-desc{color:var(--ink-muted);margin:16px 0 24px;flex:1}
+  .meta-list{margin:0;padding:16px 0 0;list-style:none;border-top:1px solid var(--hairline);font-size:14px}
+  .meta-list li{display:flex;gap:16px;padding:4px 0}
+  .meta-list .k{color:var(--ink-muted);flex:none;width:48px}
+  .lecture-card .btn-ghost{margin-top:16px;align-self:flex-start;min-height:48px}
+
+  /* Records / features */
+  .tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--hairline);border:1px solid var(--hairline)}
+  .org-tile{background:var(--canvas);padding:24px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+  .org-tile .org{font-size:20px;font-weight:400;line-height:1.4}
+  .org-tile .role{font-size:12px;letter-spacing:.32px;color:var(--ink-muted);overflow-wrap:anywhere}
+  .subhead{font-size:32px;font-weight:400;line-height:1.25;margin:64px 0 32px}
+  .feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+  .feature-card{border:1px solid var(--hairline);padding:24px;background:var(--canvas)}
+  .feature-card .mark{width:16px;height:16px;background:var(--primary);margin-bottom:24px}
+  .feature-card h3{font-size:20px;font-weight:400;line-height:1.4}
+  .feature-card p{color:var(--ink-muted);margin:12px 0 0;font-size:14px;line-height:1.5}
+
+  /* Board */
+  .notice{display:flex;gap:16px;background:var(--surface-1);padding:16px;margin-bottom:32px;font-size:14px;line-height:1.5}
+  .notice-icon{flex:none;width:20px;height:20px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;margin-top:2px}
+  .notice p{margin:0}
+  .tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--hairline)}
+  .tab{
+    background:var(--canvas);border:0;border-bottom:2px solid transparent;
+    padding:16px 20px;min-height:48px;font:inherit;font-size:14px;line-height:1.29;
+    color:var(--ink-muted);cursor:pointer;margin-bottom:-1px;
+  }
+  .tab:hover{color:var(--ink);background:var(--surface-1)}
+  .tab[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--primary)}
+  .board-toolbar{display:flex;gap:16px;align-items:stretch;margin:24px 0;flex-wrap:wrap}
+  .search-box{flex:1;min-width:220px}
+  .board-count{font-size:14px;color:var(--ink-muted);margin:0 0 16px}
+  .post-list{border-top:1px solid var(--hairline-strong)}
+  .post-row{
+    display:grid;grid-template-columns:112px minmax(0,1fr) 140px 112px;gap:16px;align-items:center;
+    width:100%;text-align:left;background:var(--canvas);border:0;border-bottom:1px solid var(--hairline);
+    padding:16px 8px;min-height:56px;font:inherit;cursor:pointer;color:var(--ink);
+  }
+  .post-row:hover{background:var(--surface-1)}
+  .post-cat{font-size:12px;letter-spacing:.32px;color:var(--primary);font-weight:600}
+  .post-title{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+  .post-author,.post-date{font-size:14px;color:var(--ink-muted)}
+  .post-date{text-align:right}
+  .empty-state{border-bottom:1px solid var(--hairline);padding:64px 16px;text-align:center;color:var(--ink-muted)}
+  .empty-state p{margin:0 0 24px}
+  .detail-card{border:1px solid var(--hairline);padding:32px;background:var(--canvas)}
+  .detail-cat{font-size:12px;letter-spacing:.32px;color:var(--primary);font-weight:600;margin:0 0 12px}
+  .detail-title{font-size:32px;font-weight:400;line-height:1.25;overflow-wrap:anywhere}
+  .detail-meta{font-size:14px;color:var(--ink-muted);margin:16px 0 0;padding-bottom:24px;border-bottom:1px solid var(--hairline)}
+  .detail-body{margin:24px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
+  .detail-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:48px;align-items:center}
+  .delete-confirm{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:14px}
+  [hidden]{display:none !important}
+
+  /* Forms */
+  .field{margin-bottom:24px}
+  .field label{display:block;font-size:12px;line-height:1.33;letter-spacing:.32px;color:var(--ink-muted);margin-bottom:8px}
+  .field label .req{color:var(--error)}
+  .input,.select,.textarea{
+    width:100%;background:var(--surface-1);color:var(--ink);border:0;
+    border-bottom:1px solid var(--hairline-strong);
+    padding:11px 16px;font:inherit;font-size:16px;line-height:1.5;min-height:48px;
+  }
+  .textarea{min-height:144px;resize:vertical}
+  .input:focus,.select:focus,.textarea:focus{outline:2px solid var(--primary);outline-offset:-2px}
+  .field-error{display:none;color:var(--error);font-size:12px;line-height:1.33;letter-spacing:.32px;margin:8px 0 0}
+  .field.invalid .input,.field.invalid .select,.field.invalid .textarea{box-shadow:inset 0 -2px 0 var(--error)}
+  .field.invalid .field-error{display:block}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+  .form-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}
+  .form-note{font-size:14px;color:var(--ink-muted);margin:16px 0 0;line-height:1.5}
+
+  /* Request */
+  .request-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+  .steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--hairline)}
+  .steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--hairline)}
+  .steps .n{font-size:24px;font-weight:300;color:var(--primary);line-height:1.33}
+  .steps .t{font-size:20px;font-weight:400;line-height:1.4}
+  .steps .d{color:var(--ink-muted);font-size:14px;margin:4px 0 0;line-height:1.5}
+  .contact-tile{background:var(--canvas);border:1px solid var(--hairline);padding:24px;margin-top:32px}
+  .contact-tile p{margin:0 0 8px;font-size:14px;color:var(--ink-muted)}
+  .contact-tile a{font-size:16px;overflow-wrap:anywhere}
+  .form-panel{background:var(--canvas);border:1px solid var(--hairline);padding:32px}
+  .confirm-panel{border:1px solid var(--hairline);background:var(--canvas);padding:32px;margin-top:32px}
+  .confirm-panel h3{font-size:24px;font-weight:400;line-height:1.33}
+  .confirm-panel p{color:var(--ink-muted);margin:12px 0 0}
+  .confirm-summary{background:var(--surface-1);padding:24px;margin:24px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+  .copy-status{font-size:14px;color:var(--success);margin:16px 0 0;min-height:21px}
+
+  /* FAQ */
+  .faq-list{border-top:1px solid var(--hairline)}
+  .faq-item{border-bottom:1px solid var(--hairline)}
+  .faq-item summary{
+    list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;
+    padding:24px 8px;min-height:48px;font-size:20px;font-weight:400;line-height:1.4;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary:hover{background:var(--surface-1)}
+  .faq-item summary::after{content:"+";font-size:24px;font-weight:300;color:var(--primary);flex:none;line-height:1}
+  .faq-item[open] summary::after{content:"−"}
+  .faq-answer{padding:0 8px 32px;color:var(--ink-muted);max-width:800px;line-height:1.7}
+  .faq-answer p{margin:0}
+
+  /* CTA + footer */
+  .cta-banner{background:var(--primary);color:var(--on-primary);padding:64px 0}
+  .cta-inner{display:flex;justify-content:space-between;align-items:center;gap:48px;flex-wrap:wrap}
+  .cta-banner h2{color:var(--on-primary);max-width:720px}
+  .cta-banner p{margin:16px 0 0;font-size:18px;line-height:1.5;max-width:640px}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:16px}
+  .btn-inverse{background:var(--canvas);color:var(--primary)}
+  .btn-inverse:hover{background:var(--surface-1);color:var(--blue-60)}
+  .btn-outline-inverse{background:transparent;color:var(--on-primary);border-color:var(--on-primary)}
+  .btn-outline-inverse:hover{background:var(--on-primary);color:var(--primary)}
+  footer{background:var(--inverse-canvas);color:var(--inverse-ink-muted);padding:64px 0 48px;font-size:14px;line-height:1.5}
+  .footer-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,2fr) minmax(0,2fr) minmax(0,3fr);gap:48px}
+  .footer-brand{color:var(--inverse-ink);font-size:20px;font-weight:600;margin:0 0 16px}
+  footer p{margin:0}
+  .footer-head{color:var(--inverse-ink);font-weight:600;margin:0 0 16px}
+  .footer-links{margin:0;padding:0;list-style:none}
+  .footer-links li{margin-bottom:4px}
+  .footer-links a{color:var(--inverse-ink-muted);display:inline-flex;align-items:center;min-height:36px;padding:6px 0}
+  .footer-links a:hover{color:var(--inverse-ink)}
+  .footer-bottom{border-top:1px solid var(--inverse-surface-1);margin-top:64px;padding-top:24px;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+
+  /* Responsive — Carbon breakpoints 1056px / 672px */
+  @media (max-width:1056px){
+    .card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero h1{font-size:60px}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:672px){
+    :root{--section:64px;--gutter:16px}
+    .nav-links{display:none}
+    .hamburger{display:flex}
+    .brand small{display:none}
+    .hero{padding:64px 0}
+    .hero-grid{grid-template-columns:1fr;gap:48px}
+    .hero h1{font-size:42px;line-height:1.2;letter-spacing:0}
+    .hero-sub{font-size:18px;margin-top:24px}
+    .hero-actions{margin-top:32px}
+    .hero-actions .btn{flex:1;min-width:0}
+    .hero-panel{padding:24px}
+    .fact{padding:16px;min-height:112px}
+    .fact-key{font-size:24px}
+    h2{font-size:32px;line-height:1.25}
+    .section-head{margin-bottom:32px}
+    .about-grid,.request-grid{grid-template-columns:1fr;gap:32px}
+    .profile-card,.book-tile,.form-panel,.detail-card,.confirm-panel{padding:24px}
+    .timeline li{grid-template-columns:96px minmax(0,1fr);gap:16px;padding:20px 0}
+    .card-grid,.tile-grid,.feature-grid{grid-template-columns:1fr}
+    .lecture-card{padding:24px}
+    .subhead{font-size:24px;margin:48px 0 24px}
+    .tab{flex:1 1 40%;padding:16px 8px}
+    .board-toolbar{flex-direction:column}
+    .board-toolbar .btn{width:100%}
+    .post-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px 4px}
+    .post-cat{grid-column:1}
+    .post-date{grid-column:2;grid-row:1}
+    .post-title{grid-column:1 / -1}
+    .post-author{grid-column:1 / -1}
+    .form-grid{grid-template-columns:1fr}
+    .detail-title{font-size:24px}
+    .faq-item summary{font-size:16px;padding:20px 4px}
+    .cta-banner{padding:48px 0}
+    .cta-inner{gap:32px}
+    .cta-actions .btn{flex:1}
+    .footer-grid{grid-template-columns:1fr;gap:32px}
+    footer{padding:48px 0 32px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="wrap topnav-inner">
+    <a class="brand" href="#top" aria-label="교육공학 박사 이희명 홈">
+      <span class="brand-mark" aria-hidden="true"></span>
+      교육공학 박사 이희명 <small>강사 홈페이지</small>
+    </a>
+    <nav aria-label="주요 메뉴">
+      <ul class="nav-links">
+        <li><a href="#about">소개</a></li>
+        <li><a href="#lectures">강의</a></li>
+        <li><a href="#board">게시판</a></li>
+        <li><a class="nav-cta" href="#request">출강 요청</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="모바일 메뉴">
+    <a href="#about">소개</a>
+    <a href="#lectures">강의</a>
+    <a href="#board">게시판</a>
+    <a href="#request">출강 요청</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- 히어로 -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">교육공학 · 에듀테크 · AI 에이전트</p>
+        <h1>AI와 함께 설계하는<br />참여형 수업</h1>
+        <p class="hero-sub">
+          구미초등학교 교감이자 교육공학 박사인 이희명입니다. 학교 현장 경험과
+          플립드러닝 연구를 바탕으로, 교사와 교수가 AI 에이전트를 수업과 업무에
+          실제로 적용할 수 있는 강의를 합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lectures">강의 보기 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-tertiary" href="#request">출강 요청하기 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="주요 이력 요약">
+        <p class="hero-panel-title">주요 이력</p>
+        <div class="fact-grid">
+          <div class="fact">
+            <div class="fact-key">박사</div>
+            <div class="fact-label">교육공학 박사<span>계명대학교</span></div>
+          </div>
+          <div class="fact">
+            <div class="fact-key">2014</div>
+            <div class="fact-label">삼성미래교사상<span>학생 활동 중심 소프트웨어 교육</span></div>
+          </div>
+          <div class="fact">
+            <div class="fact-key">2019</div>
+            <div class="fact-label">EBS 미래교육플러스<span>에듀테크 수업 소개 출연</span></div>
+          </div>
+          <div class="fact">
+            <div class="fact-key">2026</div>
+            <div class="fact-label">저서 출간<span>『AI Agent가 바꾸는 교사의 일』</span></div>
+          </div>
+        </div>
+        <p class="hero-note">장학사·교육연구사 경력과 현재 학교 현장의 시선을 함께 담아, 이론이 실습 결과물로 이어지는 강의를 지향합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 강사 소개 -->
+  <section class="section" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">강사 소개</p>
+        <h2>현장과 연구를 잇는<br />교육공학 전문가</h2>
+        <p class="lead">교사, 장학사, 교육연구사를 거쳐 지금은 구미초등학교 교감으로 근무하며 정보화·에듀테크 분야 출강을 이어가고 있습니다.</p>
+      </div>
+
+      <div class="about-grid">
+        <div>
+          <div class="profile-card">
+            <p class="profile-name">이희명</p>
+            <p class="profile-role">교육공학 박사 · 구미초등학교 교감</p>
+            <p class="profile-desc">
+              플립드러닝과 원격 수업 교수 역량을 연구했고, 최근에는 AI 에이전트에게
+              교사의 업무를 위임하는 실무와 참여형 수업 설계를 강의 주제로 다루고 있습니다.
+              강의에서는 듣고 끝나는 설명보다, 수강자가 자기 수업과 업무에 바로 쓸
+              결과물을 만들어 가는 과정을 중요하게 여깁니다.
+            </p>
+            <div class="tag-row" aria-label="전문 분야">
+              <span class="tag">AI 에이전트 활용</span>
+              <span class="tag">참여형 수업 설계</span>
+              <span class="tag">플립드러닝</span>
+              <span class="tag">교육행정 데이터</span>
+              <span class="tag">에듀테크</span>
+            </div>
+            <ul class="profile-facts">
+              <li><span class="k">학위</span><span class="v">계명대학교 교육공학 박사</span></li>
+              <li><span class="k">현재</span><span class="v">구미초등학교 교감</span></li>
+              <li><span class="k">연구</span><span class="v">KCI 논문 4편</span></li>
+              <li><span class="k">저서</span><span class="v">『AI Agent가 바꾸는 교사의 일』</span></li>
+            </ul>
+          </div>
+
+          <div class="book-tile">
+            <p class="eyebrow">저서</p>
+            <p class="book-title">『AI Agent가 바꾸는 교사의 일』</p>
+            <p class="book-meta">부크크 전자책 · 2026</p>
+            <p class="book-desc">
+              연수 기획, 공문 작성, 정책 연구, 데이터 분석, PPT 제작, 지식 관리까지
+              AI Agent에게 업무를 위임하는 방법을 학교 현장의 언어로 정리한 실무서입니다.
+            </p>
+          </div>
+        </div>
+
+        <div>
+          <ul class="timeline">
+            <li>
+              <div class="when">현재</div>
+              <div>
+                <p class="what">구미초등학교 교감</p>
+                <p class="detail">학교 운영과 교육과정 업무를 맡으며 정보화 관련 출강을 병행하고 있습니다.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">2026</div>
+              <div>
+                <p class="what">『AI Agent가 바꾸는 교사의 일』 출간</p>
+                <p class="detail">AI Agent 업무 위임 실무를 다룬 전자책을 부크크에서 펴냈습니다.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">2019</div>
+              <div>
+                <p class="what">계명대학교 교육공학 박사</p>
+                <p class="detail">박사학위논문 「초등수업을 위한 플립드러닝 지원시스템 설계지침 및 프로토타입 개발」</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">2019</div>
+              <div>
+                <p class="what">EBS 미래교육플러스 출연</p>
+                <p class="detail">에듀테크 특집에서 학생 활동 중심의 디지털 수업을 소개했습니다.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">2014</div>
+              <div>
+                <p class="what">삼성미래교사상 수상</p>
+                <p class="detail">학생 활동 중심의 소프트웨어 교육 실천으로 수상했습니다.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">경력</div>
+              <div>
+                <p class="what">김천교육지원청 장학사</p>
+                <p class="detail">교육지원청에서 학교 지원과 장학 업무를 담당했습니다.</p>
+              </div>
+            </li>
+            <li>
+              <div class="when">경력</div>
+              <div>
+                <p class="what">경상북도교육청연구원 교육연구사</p>
+                <p class="detail">교육 정책 연구와 자료 개발 업무를 담당했습니다.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 주요 강의 내용 -->
+  <section class="section band" id="lectures">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">주요 강의 내용</p>
+        <h2>수업과 업무에 바로 쓰는<br />여섯 가지 강의</h2>
+        <p class="lead">대상과 시간은 기관의 연수 목적에 맞춰 조정할 수 있습니다. 각 강의 카드에서 해당 주제로 바로 출강을 요청할 수 있습니다.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="lecture-card">
+          <p class="lecture-num"><span>01</span><span class="cat">수업 설계</span></p>
+          <h3 class="lecture-title">AI 에이전트와 함께하는 참여형 수업 설계</h3>
+          <p class="lecture-desc">AI 에이전트에게 첫 일을 맡기는 것부터, 교수설계 이론으로 수업 원고와 자료를 만들고 상호작용·평가까지 완성하는 실습형 강의입니다.</p>
+          <ul class="meta-list">
+            <li><span class="k">대상</span><span>대학교 교수, 초·중등 교사</span></li>
+            <li><span class="k">시간</span><span>3~12시간 (과정 구성 협의)</span></li>
+            <li><span class="k">형식</span><span>실습 중심 워크숍</span></li>
+          </ul>
+          <button class="btn btn-ghost lecture-request" type="button" data-topic="AI 에이전트와 함께하는 참여형 수업 설계">이 주제로 출강 요청 →</button>
+        </article>
+
+        <article class="lecture-card">
+          <p class="lecture-num"><span>02</span><span class="cat">업무 혁신</span></p>
+          <h3 class="lecture-title">AI Agent 업무 위임 실무</h3>
+          <p class="lecture-desc">저서 『AI Agent가 바꾸는 교사의 일』을 바탕으로 연수 기획, 공문 작성, 데이터 분석, 지식 관리 등 교직 업무를 AI Agent에게 위임하는 방법을 다룹니다.</p>
+          <ul class="meta-list">
+            <li><span class="k">대상</span><span>교원, 교육전문직, 교직원</span></li>
+            <li><span class="k">시간</span><span>2~4시간</span></li>
+            <li><span class="k">형식</span><span>사례 강의 + 실습</span></li>
+          </ul>
+          <button class="btn btn-ghost lecture-request" type="button" data-topic="AI Agent 업무 위임 실무">이 주제로 출강 요청 →</button>
+        </article>
+
+        <article class="lecture-card">
+          <p class="lecture-num"><span>03</span><span class="cat">데이터</span></p>
+          <h3 class="lecture-title">교육행정 데이터 활용과 시각화</h3>
+          <p class="lecture-desc">교육행정 데이터를 읽고 정리해 의사결정에 쓸 수 있는 시각화 자료로 만드는 과정을, AI 협업 도구와 함께 실습합니다.</p>
+          <ul class="meta-list">
+            <li><span class="k">대상</span><span>교직원, 교육전문직</span></li>
+            <li><span class="k">시간</span><span>2~3시간</span></li>
+            <li><span class="k">형식</span><span>실습 중심 워크숍</span></li>
+          </ul>
+          <button class="btn btn-ghost lecture-request" type="button" data-topic="교육행정 데이터 활용과 시각화">이 주제로 출강 요청 →</button>
+        </article>
+
+        <article class="lecture-card">
+          <p class="lecture-num"><span>04</span><span class="cat">수업 설계</span></p>
+          <h3 class="lecture-title">플립드러닝 수업 설계</h3>
+          <p class="lecture-desc">박사학위 연구와 KCI 논문을 바탕으로, 사전 학습 자료 설계부터 교실 활동과 평가까지 플립드러닝 수업을 단계별로 설계합니다.</p>
+          <ul class="meta-list">
+            <li><span class="k">대상</span><span>초·중등 교사</span></li>
+            <li><span class="k">시간</span><span>2~3시간</span></li>
+            <li><span class="k">형식</span><span>강의 + 설계 워크숍</span></li>
+          </ul>
+          <button class="btn btn-ghost lecture-request" type="button" data-topic="플립드러닝 수업 설계">이 주제로 출강 요청 →</button>
+        </article>
+
+        <article class="lecture-card">
+          <p class="lecture-num"><span>05</span><span class="cat">수업 자료</span></p>
+          <h3 class="lecture-title">참여형 웹페이지로 만드는 수업 자료</h3>
+          <p class="lecture-desc">쓰던 PPT를 참여형 웹페이지로 바꾸어 인터넷 주소로 공유하고, 퀴즈와 상호작용 요소를 넣어 수업 자료를 완성하는 실습 강의입니다.</p>
+          <ul class="meta-list">
+            <li><span class="k">대상</span><span>대학교 교수, 초·중등 교사</span></li>
+            <li><span class="k">시간</span><span>3시간</span></li>
+            <li><span class="k">형식</span><span>실습 중심 워크숍</span></li>
+          </ul>
+          <button class="btn btn-ghost lecture-request" type="button" data-topic="참여형 웹페이지로 만드는 수업 자료">이 주제로 출강 요청 →</button>
+        </article>
+
+        <article class="lecture-card">
+          <p class="lecture-num"><span>06</span><span class="cat">교수 역량</span></p>
+          <h3 class="lecture-title">원격·온라인 수업 교수 역량</h3>
+          <p class="lecture-desc">원격 수업에서 교원이 갖추어야 할 교수 역량을 연구 결과로 정리하고, 온라인 수업의 설계·운영·평가를 점검하는 강의입니다.</p>
+          <ul class="meta-list">
+            <li><span class="k">대상</span><span>교원, 교육전문직</span></li>
+            <li><span class="k">시간</span><span>2시간</span></li>
+            <li><span class="k">형식</span><span>강의 + 토론</span></li>
+          </ul>
+          <button class="btn btn-ghost lecture-request" type="button" data-topic="원격·온라인 수업 교수 역량">이 주제로 출강 요청 →</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 강의 실적과 특징 -->
+  <section class="section" id="records">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">강의 실적</p>
+        <h2>학교, 교육청, 대학을<br />오가며 강의합니다</h2>
+        <p class="lead">초등학교 현장부터 교육지원청·교육청연구원, 대학교 교수 연수까지 다양한 대상을 만나 왔습니다.</p>
+      </div>
+
+      <div class="tile-grid">
+        <div class="org-tile"><p class="org">경운대학교</p><p class="role">교수 역량강화 연수 · AI와 함께 설계하는 참여형 수업</p></div>
+        <div class="org-tile"><p class="org">중앙교육연수원</p><p class="role">교육행정데이터통합관리시스템 과정 콘텐츠 제작</p></div>
+        <div class="org-tile"><p class="org">교육행정 데이터 리더 협의체</p><p class="role">리더 활동 · 시각화 연수 집필과 촬영</p></div>
+        <div class="org-tile"><p class="org">김천교육지원청</p><p class="role">장학사 경력</p></div>
+        <div class="org-tile"><p class="org">경상북도교육청연구원</p><p class="role">교육연구사 경력</p></div>
+        <div class="org-tile"><p class="org">EBS 미래교육플러스</p><p class="role">에듀테크 수업 소개 출연 (2019)</p></div>
+      </div>
+
+      <h3 class="subhead">강의에서 다루는 변화</h3>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="mark" aria-hidden="true"></div>
+          <h3>결과물이 남는 실습</h3>
+          <p>수강자가 자기 수업 한 차시의 자료, 업무 자동화 흐름처럼 강의가 끝난 뒤에도 바로 쓸 수 있는 결과물을 만들어 갑니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="mark" aria-hidden="true"></div>
+          <h3>현장의 언어로 설명</h3>
+          <p>교사·장학사·교감으로 겪은 학교 업무의 맥락 위에서 AI 활용을 설명해, 도구 소개에 그치지 않고 적용 장면을 함께 그립니다.</p>
+        </div>
+        <div class="feature-card">
+          <div class="mark" aria-hidden="true"></div>
+          <h3>연구에 근거한 설계</h3>
+          <p>플립드러닝과 원격 수업 교수 역량에 관한 연구를 바탕으로, 수업 설계의 근거와 점검 기준을 함께 제시합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 게시판 -->
+  <section class="section band" id="board">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">게시판</p>
+        <h2>공지, 자료, 질문을<br />한곳에서 확인하세요</h2>
+      </div>
+
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>이 게시판에서 작성한 글은 <strong>현재 브라우저에만 저장</strong>되며 다른 방문자와 공유되지 않습니다. 공지사항과 강의 자료 안내는 아래 목록에서 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="게시판 구분">
+        <button class="tab" type="button" role="tab" data-board="notice" aria-selected="true">공지사항</button>
+        <button class="tab" type="button" role="tab" data-board="resources" aria-selected="false">강의 자료실</button>
+        <button class="tab" type="button" role="tab" data-board="qna" aria-selected="false">질문과 답변</button>
+        <button class="tab" type="button" role="tab" data-board="reviews" aria-selected="false">강의 후기</button>
+      </div>
+
+      <!-- 목록 보기 -->
+      <div id="boardListView">
+        <div class="board-toolbar">
+          <div class="search-box">
+            <label class="eyebrow" for="boardSearch" style="display:block;margin-bottom:8px">검색</label>
+            <input class="input" id="boardSearch" type="search" placeholder="제목·내용·작성자로 검색" autocomplete="off" />
+          </div>
+          <div style="display:flex;align-items:flex-end">
+            <button class="btn btn-primary" id="writeButton" type="button">글쓰기</button>
+          </div>
+        </div>
+        <p class="board-count" id="boardCount" aria-live="polite"></p>
+        <div class="post-list" id="postList"></div>
+      </div>
+
+      <!-- 상세 보기 -->
+      <div id="boardDetailView" hidden>
+        <div class="detail-card">
+          <p class="detail-cat" id="detailCat"></p>
+          <h3 class="detail-title" id="detailTitle"></h3>
+          <p class="detail-meta" id="detailMeta"></p>
+          <div class="detail-body" id="detailBody"></div>
+          <div class="detail-actions">
+            <button class="btn btn-tertiary" id="backToList" type="button">목록으로</button>
+            <span id="deleteArea"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 글쓰기 -->
+      <div id="boardWriteView" hidden>
+        <form class="detail-card" id="writeForm" novalidate>
+          <h3 class="detail-title" style="margin-bottom:32px">글쓰기</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label for="writeBoard">게시판 <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="writeBoard" required>
+                <option value="notice">공지사항</option>
+                <option value="resources">강의 자료실</option>
+                <option value="qna">질문과 답변</option>
+                <option value="reviews">강의 후기</option>
+              </select>
+              <p class="field-error">게시판을 선택해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="writeAuthor">작성자 <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="writeAuthor" type="text" maxlength="30" placeholder="이름 또는 기관명" required />
+              <p class="field-error">작성자를 입력해 주세요.</p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="writeTitle">제목 <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" id="writeTitle" type="text" maxlength="100" placeholder="제목을 입력하세요" required />
+            <p class="field-error">제목을 입력해 주세요.</p>
+          </div>
+          <div class="field">
+            <label for="writeBody">내용 <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="textarea" id="writeBody" maxlength="5000" placeholder="내용을 입력하세요" required></textarea>
+            <p class="field-error">내용을 입력해 주세요.</p>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">등록하기</button>
+            <button class="btn btn-tertiary" id="cancelWrite" type="button">취소</button>
+          </div>
+          <p class="form-note">등록한 글은 이 브라우저에만 저장됩니다. 브라우저 데이터를 지우면 함께 삭제됩니다.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 출강 요청 -->
+  <section class="section" id="request">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">출강 요청</p>
+        <h2>연수 목적에 맞는 강의를<br />함께 설계합니다</h2>
+        <p class="lead">아래 양식을 작성하면 메일 앱이 열리며 요청 내용이 자동으로 채워집니다. 일정과 주제는 메일 회신으로 협의합니다.</p>
+      </div>
+
+      <div class="request-grid">
+        <div>
+          <ol class="steps">
+            <li>
+              <div class="n">1</div>
+              <div><p class="t">요청 보내기</p><p class="d">기관, 희망 주제, 날짜, 인원을 적어 메일로 보냅니다.</p></div>
+            </li>
+            <li>
+              <div class="n">2</div>
+              <div><p class="t">주제와 일정 협의</p><p class="d">연수 목적과 대상에 맞춰 강의 구성, 시간, 형식을 조정합니다.</p></div>
+            </li>
+            <li>
+              <div class="n">3</div>
+              <div><p class="t">강의 확정</p><p class="d">준비물과 자료 공유 방식을 안내하고 강의를 진행합니다.</p></div>
+            </li>
+          </ol>
+          <div class="contact-tile">
+            <p>메일로 직접 문의하셔도 됩니다.</p>
+            <a href="mailto:gyo6@kakao.com">gyo6@kakao.com</a>
+            <p style="margin-top:16px">블로그</p>
+            <a href="https://gyo6.pe.kr/m/" target="_blank" rel="noopener">gyo6.pe.kr/m</a>
+          </div>
+        </div>
+
+        <div>
+          <form class="form-panel" id="requestForm" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="reqOrg">기관명 <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="reqOrg" type="text" maxlength="60" placeholder="예: ○○초등학교" required />
+                <p class="field-error">기관명을 입력해 주세요.</p>
+              </div>
+              <div class="field">
+                <label for="reqName">담당자 <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="reqName" type="text" maxlength="30" placeholder="담당자 이름" required />
+                <p class="field-error">담당자 이름을 입력해 주세요.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="reqContact">연락처 (이메일 또는 전화번호) <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" id="reqContact" type="text" maxlength="60" placeholder="예: name@school.kr 또는 010-0000-0000" required />
+              <p class="field-error">연락받을 이메일이나 전화번호를 입력해 주세요.</p>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="reqTopic">희망 주제 <span class="req" aria-hidden="true">*</span></label>
+                <select class="select" id="reqTopic" required>
+                  <option value="">주제를 선택하세요</option>
+                  <option>AI 에이전트와 함께하는 참여형 수업 설계</option>
+                  <option>AI Agent 업무 위임 실무</option>
+                  <option>교육행정 데이터 활용과 시각화</option>
+                  <option>플립드러닝 수업 설계</option>
+                  <option>참여형 웹페이지로 만드는 수업 자료</option>
+                  <option>원격·온라인 수업 교수 역량</option>
+                  <option>기타 (메시지에 적어 주세요)</option>
+                </select>
+                <p class="field-error">희망 주제를 선택해 주세요.</p>
+              </div>
+              <div class="field">
+                <label for="reqDate">희망 날짜</label>
+                <input class="input" id="reqDate" type="date" />
+                <p class="field-error">날짜 형식을 확인해 주세요.</p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="reqPeople">예상 인원</label>
+              <input class="input" id="reqPeople" type="number" min="1" max="10000" inputmode="numeric" placeholder="예: 30" />
+              <p class="field-error">인원은 1명 이상으로 입력해 주세요.</p>
+            </div>
+            <div class="field">
+              <label for="reqMessage">메시지</label>
+              <textarea class="textarea" id="reqMessage" maxlength="3000" placeholder="연수 목적, 대상, 희망 시간, 온라인 여부 등을 적어 주세요."></textarea>
+              <p class="field-error"></p>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">메일로 출강 요청 보내기</button>
+            </div>
+            <p class="form-note">버튼을 누르면 메일 앱이 열리고 입력한 내용이 채워집니다. 메일 앱에서 전송까지 완료해 주세요.</p>
+          </form>
+
+          <div class="confirm-panel" id="requestConfirm" hidden>
+            <h3>요청 내용이 준비됐습니다</h3>
+            <p>메일 앱이 열렸다면 내용을 확인하고 전송해 주세요. 열리지 않았다면 아래 내용을 복사해 gyo6@kakao.com 으로 보내 주세요.</p>
+            <div class="confirm-summary" id="confirmSummary"></div>
+            <div class="form-actions" style="margin-top:24px">
+              <button class="btn btn-tertiary" id="copyRequest" type="button">요청 내용 복사하기</button>
+            </div>
+            <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 자주 묻는 질문 -->
+  <section class="section band" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">자주 묻는 질문</p>
+        <h2>출강 전에<br />확인해 보세요</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>온라인 강의도 가능한가요?</summary>
+          <div class="faq-answer"><p>네, 가능합니다. 실습이 포함된 강의는 온라인에서도 따라올 수 있도록 단계별 안내 자료를 함께 준비합니다. 출강 요청 메시지에 온라인 희망 여부를 적어 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>수강자가 준비할 것이 있나요?</summary>
+          <div class="faq-answer"><p>실습형 강의는 개인 노트북과 휴대전화를 준비하면 좋습니다. 주제에 따라 AI 도구 계정 로그인이나 평소 쓰던 수업 자료(PPT 등)가 필요할 수 있으며, 확정 후 미리 안내합니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>강의 시간과 구성은 조정할 수 있나요?</summary>
+          <div class="faq-answer"><p>네. 2시간 특강부터 이틀 과정까지 연수 목적과 대상에 맞춰 구성합니다. 여러 주제를 묶은 과정도 가능하니 희망 구성을 메시지에 적어 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>강의료는 어떻게 정하나요?</summary>
+          <div class="faq-answer"><p>기관의 강사료 지급 기준과 강의 시간, 이동 거리에 따라 협의합니다. 출강 요청 시 기관 기준이 있으면 함께 알려 주세요.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>강의 자료는 공유되나요?</summary>
+          <div class="faq-answer"><p>강의에서 사용한 자료와 실습 결과물 공유 방식은 기관과 협의해 정합니다. 게시판의 강의 자료실에서 관련 안내를 확인할 수 있습니다.</p></div>
+        </details>
+        <details class="faq-item">
+          <summary>일정 변경이 필요하면 어떻게 하나요?</summary>
+          <div class="faq-answer"><p>확정된 일정에 변경이 필요하면 가능한 한 빨리 메일로 알려 주세요. 학교 일정과 겹치지 않는 범위에서 다시 협의합니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA 배너 -->
+  <div class="cta-banner">
+    <div class="wrap cta-inner">
+      <div>
+        <h2>다음 연수, AI 에이전트와 함께 설계해 보세요</h2>
+        <p>수업 설계부터 업무 위임까지, 기관의 목적에 맞는 강의를 제안합니다.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-inverse" href="#request">출강 요청하기</a>
+        <a class="btn btn-outline-inverse" href="https://gyo6.pe.kr/m/" target="_blank" rel="noopener">블로그 보기</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">교육공학 박사 이희명</p>
+        <p>구미초등학교 교감 · 계명대학교 교육공학 박사<br />AI 에이전트 활용, 참여형 수업 설계, 교육행정 데이터 강의를 합니다.</p>
+      </div>
+      <div>
+        <p class="footer-head">메뉴</p>
+        <ul class="footer-links">
+          <li><a href="#about">강사 소개</a></li>
+          <li><a href="#lectures">주요 강의</a></li>
+          <li><a href="#board">게시판</a></li>
+          <li><a href="#request">출강 요청</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">강의 주제</p>
+        <ul class="footer-links">
+          <li><a href="#lectures">참여형 수업 설계</a></li>
+          <li><a href="#lectures">AI Agent 업무 위임</a></li>
+          <li><a href="#lectures">교육행정 데이터</a></li>
+          <li><a href="#lectures">플립드러닝</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-head">연락처</p>
+        <ul class="footer-links">
+          <li><a href="mailto:gyo6@kakao.com">gyo6@kakao.com</a></li>
+          <li><a href="https://gyo6.pe.kr/m/" target="_blank" rel="noopener">블로그 gyo6.pe.kr/m</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> 이희명. All rights reserved.</span>
+      <span>교육공학 박사 이희명 강사 홈페이지</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Mobile menu ---------- */
+  var hamburger = document.getElementById("hamburger");
+  var mobileMenu = document.getElementById("mobileMenu");
+  hamburger.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("open");
+    hamburger.setAttribute("aria-expanded", open ? "true" : "false");
+    hamburger.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+  });
+  mobileMenu.addEventListener("click", function(e){
+    if(e.target.closest("a")){
+      mobileMenu.classList.remove("open");
+      hamburger.setAttribute("aria-expanded","false");
+      hamburger.setAttribute("aria-label","메뉴 열기");
+    }
+  });
+
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+
+  /* ---------- Lecture card -> request form ---------- */
+  var topicSelect = document.getElementById("reqTopic");
+  document.querySelectorAll(".lecture-request").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      topicSelect.value = btn.getAttribute("data-topic");
+      clearInvalid(topicSelect);
+      document.getElementById("request").scrollIntoView({behavior:"smooth"});
+      window.setTimeout(function(){ document.getElementById("reqOrg").focus({preventScroll:true}); }, 600);
+    });
+  });
+
+  /* ---------- Board ---------- */
+  var BOARD_LABELS = { notice:"공지사항", resources:"강의 자료실", qna:"질문과 답변", reviews:"강의 후기" };
+  var STORAGE_KEY = "leeheemyeong-board-posts-v1";
+
+  var seedPosts = [
+    {
+      id:"seed-notice-1", board:"notice", author:"이희명", date:"2026-12-29", seed:true,
+      title:"강사 홈페이지를 열었습니다",
+      body:"교육공학 박사 이희명의 강사 홈페이지입니다.\n\n강사 소개와 주요 강의 내용을 확인하실 수 있고, 출강 요청은 아래 출강 요청 양식이나 메일(gyo6@kakao.com)로 보내 주세요.\n\n이 게시판에서 직접 작성한 글은 작성한 브라우저에만 저장됩니다."
+    },
+    {
+      id:"seed-notice-2", board:"notice", author:"이희명", date:"2026-12-29", seed:true,
+      title:"출강 요청 방법 안내",
+      body:"출강을 요청하실 때는 기관명, 담당자, 연락처, 희망 주제, 희망 날짜, 예상 인원을 알려 주세요.\n\n홈페이지의 출강 요청 양식을 작성하면 메일 앱이 열리며 내용이 자동으로 채워집니다. 메일 앱에서 전송까지 완료해 주세요.\n\n강의 시간과 구성은 연수 목적에 맞춰 협의할 수 있습니다."
+    },
+    {
+      id:"seed-resources-1", board:"resources", author:"이희명", date:"2026-12-29", seed:true,
+      title:"강의 자료 공유 안내",
+      body:"강의 자료와 실습 파일은 강의가 확정된 기관과 협의한 방식으로 공유합니다.\n\n교육·AI Agent 실무 글은 블로그(https://gyo6.pe.kr/m/)에서도 읽으실 수 있습니다."
+    },
+    {
+      id:"seed-resources-2", board:"resources", author:"이희명", date:"2026-12-29", seed:true,
+      title:"저서 『AI Agent가 바꾸는 교사의 일』 소개",
+      body:"연수 기획, 공문 작성, 정책 연구, 데이터 분석, PPT 제작, 지식 관리까지 AI Agent에게 업무를 위임하는 방법을 정리한 전자책입니다. (부크크, 2026)\n\n「AI Agent 업무 위임 실무」 강의는 이 책의 내용을 바탕으로 구성합니다."
+    },
+    {
+      id:"seed-qna-1", board:"qna", author:"이희명", date:"2026-12-29", seed:true,
+      title:"자주 묻는 질문을 먼저 확인해 주세요",
+      body:"온라인 강의 가능 여부, 준비물, 강의 시간 조정, 강의료 협의 등은 홈페이지 아래쪽 「자주 묻는 질문」에 정리해 두었습니다.\n\n그 밖의 문의는 출강 요청 양식이나 메일(gyo6@kakao.com)로 보내 주세요. 이 게시판에 쓴 글은 작성한 브라우저에만 저장되어 강사에게 전달되지 않습니다."
+    }
+  ];
+
+  var memoryFallback = [];
+  function loadUserPosts(){
+    try{
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if(!raw) return memoryFallback.slice();
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    }catch(err){
+      return memoryFallback.slice();
+    }
+  }
+  function saveUserPosts(posts){
+    memoryFallback = posts.slice();
+    try{ window.localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); }catch(err){ /* 저장 불가 환경에서는 현재 화면에서만 유지 */ }
+  }
+
+  var currentBoard = "notice";
+  var listView = document.getElementById("boardListView");
+  var detailView = document.getElementById("boardDetailView");
+  var writeView = document.getElementById("boardWriteView");
+  var postList = document.getElementById("postList");
+  var boardCount = document.getElementById("boardCount");
+  var searchInput = document.getElementById("boardSearch");
+
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function formatDate(iso){
+    var parts = String(iso).split("-");
+    if(parts.length !== 3) return iso;
+    return parts[0] + "." + parts[1] + "." + parts[2];
+  }
+  function allPosts(){
+    return seedPosts.concat(loadUserPosts());
+  }
+  function showView(name){
+    listView.hidden = name !== "list";
+    detailView.hidden = name !== "detail";
+    writeView.hidden = name !== "write";
+  }
+
+  function renderList(){
+    var query = searchInput.value.trim().toLowerCase();
+    var posts = allPosts().filter(function(p){ return p.board === currentBoard; });
+    if(query){
+      posts = posts.filter(function(p){
+        return (p.title + " " + p.body + " " + p.author).toLowerCase().indexOf(query) !== -1;
+      });
+    }
+    posts.sort(function(a,b){ return b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id)); });
+
+    boardCount.textContent = BOARD_LABELS[currentBoard] + " · 총 " + posts.length + "건" + (query ? " (검색 결과)" : "");
+
+    if(posts.length === 0){
+      postList.innerHTML =
+        '<div class="empty-state"><p>' +
+        (query ? "검색 결과가 없습니다. 다른 검색어를 입력해 보세요." : "아직 등록된 글이 없습니다. 첫 글을 남겨 보세요.") +
+        '</p><button class="btn btn-tertiary" type="button" id="emptyWrite">글쓰기</button></div>';
+      document.getElementById("emptyWrite").addEventListener("click", openWrite);
+      return;
+    }
+
+    postList.innerHTML = posts.map(function(p){
+      return '<button class="post-row" type="button" data-id="' + escapeHtml(p.id) + '">' +
+        '<span class="post-cat">' + escapeHtml(BOARD_LABELS[p.board]) + '</span>' +
+        '<span class="post-title">' + escapeHtml(p.title) + '</span>' +
+        '<span class="post-author">' + escapeHtml(p.author) + '</span>' +
+        '<span class="post-date">' + escapeHtml(formatDate(p.date)) + '</span>' +
+        '</button>';
+    }).join("");
+
+    postList.querySelectorAll(".post-row").forEach(function(row){
+      row.addEventListener("click", function(){ openDetail(row.getAttribute("data-id")); });
+    });
+  }
+
+  function openDetail(id){
+    var post = allPosts().filter(function(p){ return String(p.id) === String(id); })[0];
+    if(!post){ showView("list"); renderList(); return; }
+    document.getElementById("detailCat").textContent = BOARD_LABELS[post.board];
+    document.getElementById("detailTitle").textContent = post.title;
+    document.getElementById("detailMeta").textContent = post.author + " · " + formatDate(post.date);
+    document.getElementById("detailBody").textContent = post.body;
+
+    var deleteArea = document.getElementById("deleteArea");
+    deleteArea.innerHTML = "";
+    if(!post.seed){
+      var delBtn = document.createElement("button");
+      delBtn.className = "btn btn-ghost";
+      delBtn.type = "button";
+      delBtn.textContent = "이 글 삭제";
+      delBtn.addEventListener("click", function(){
+        deleteArea.innerHTML =
+          '<span class="delete-confirm">정말 삭제할까요?' +
+          '<button class="btn btn-danger" type="button" id="confirmDelete">삭제 확인</button>' +
+          '<button class="btn btn-tertiary" type="button" id="cancelDelete">취소</button></span>';
+        document.getElementById("cancelDelete").addEventListener("click", function(){ openDetail(id); });
+        document.getElementById("confirmDelete").addEventListener("click", function(){
+          saveUserPosts(loadUserPosts().filter(function(p){ return String(p.id) !== String(id); }));
+          showView("list");
+          renderList();
+        });
+      });
+      deleteArea.appendChild(delBtn);
+    }
+    showView("detail");
+    detailView.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+
+  function openWrite(){
+    document.getElementById("writeBoard").value = currentBoard;
+    showView("write");
+    document.getElementById("writeAuthor").focus({preventScroll:false});
+  }
+
+  document.querySelectorAll(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      currentBoard = tab.getAttribute("data-board");
+      document.querySelectorAll(".tab").forEach(function(t){
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      showView("list");
+      renderList();
+    });
+  });
+  searchInput.addEventListener("input", renderList);
+  document.getElementById("writeButton").addEventListener("click", openWrite);
+  document.getElementById("backToList").addEventListener("click", function(){ showView("list"); renderList(); });
+  document.getElementById("cancelWrite").addEventListener("click", function(){ showView("list"); renderList(); });
+
+  /* ---------- Validation helpers ---------- */
+  function setInvalid(input, invalid){
+    var field = input.closest(".field");
+    if(field) field.classList.toggle("invalid", !!invalid);
+    input.setAttribute("aria-invalid", invalid ? "true" : "false");
+    return !invalid;
+  }
+  function clearInvalid(input){ setInvalid(input, false); }
+  function validateRequired(input){
+    return setInvalid(input, !input.value.trim());
+  }
+  ["writeAuthor","writeTitle","writeBody","reqOrg","reqName","reqContact","reqTopic"].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener("input", function(){ clearInvalid(el); });
+    el.addEventListener("change", function(){ clearInvalid(el); });
+  });
+
+  document.getElementById("writeForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var board = document.getElementById("writeBoard");
+    var author = document.getElementById("writeAuthor");
+    var title = document.getElementById("writeTitle");
+    var body = document.getElementById("writeBody");
+    var ok = true;
+    ok = validateRequired(board) && ok;
+    ok = validateRequired(author) && ok;
+    ok = validateRequired(title) && ok;
+    ok = validateRequired(body) && ok;
+    if(!ok){
+      var first = writeView.querySelector(".field.invalid .input, .field.invalid .select, .field.invalid .textarea");
+      if(first) first.focus();
+      return;
+    }
+    var now = new Date();
+    var iso = now.getFullYear() + "-" +
+      String(now.getMonth()+1).padStart(2,"0") + "-" +
+      String(now.getDate()).padStart(2,"0");
+    var post = {
+      id:"user-" + now.getTime(),
+      board:board.value,
+      author:author.value.trim(),
+      title:title.value.trim(),
+      body:body.value.trim(),
+      date:iso,
+      seed:false
+    };
+    var posts = loadUserPosts();
+    posts.push(post);
+    saveUserPosts(posts);
+
+    currentBoard = post.board;
+    document.querySelectorAll(".tab").forEach(function(t){
+      t.setAttribute("aria-selected", t.getAttribute("data-board") === currentBoard ? "true" : "false");
+    });
+    searchInput.value = "";
+    author.value = ""; title.value = ""; body.value = "";
+    openDetail(post.id);
+  });
+
+  renderList();
+
+  /* ---------- Request form -> mailto ---------- */
+  var requestForm = document.getElementById("requestForm");
+  var confirmPanel = document.getElementById("requestConfirm");
+  var confirmSummary = document.getElementById("confirmSummary");
+  var copyStatus = document.getElementById("copyStatus");
+  var lastRequestText = "";
+
+  requestForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var org = document.getElementById("reqOrg");
+    var name = document.getElementById("reqName");
+    var contact = document.getElementById("reqContact");
+    var topic = document.getElementById("reqTopic");
+    var date = document.getElementById("reqDate");
+    var people = document.getElementById("reqPeople");
+    var message = document.getElementById("reqMessage");
+
+    var ok = true;
+    ok = validateRequired(org) && ok;
+    ok = validateRequired(name) && ok;
+    ok = validateRequired(contact) && ok;
+    ok = validateRequired(topic) && ok;
+    if(people.value.trim()){
+      var n = Number(people.value);
+      ok = setInvalid(people, !(n >= 1 && n <= 10000)) && ok;
+    } else {
+      clearInvalid(people);
+    }
+    if(!ok){
+      var first = requestForm.querySelector(".field.invalid .input, .field.invalid .select, .field.invalid .textarea");
+      if(first) first.focus();
+      return;
+    }
+
+    var lines = [
+      "[출강 요청]",
+      "기관명: " + org.value.trim(),
+      "담당자: " + name.value.trim(),
+      "연락처: " + contact.value.trim(),
+      "희망 주제: " + topic.value,
+      "희망 날짜: " + (date.value || "협의"),
+      "예상 인원: " + (people.value.trim() ? people.value.trim() + "명" : "협의"),
+      "",
+      "메시지:",
+      message.value.trim() || "(없음)"
+    ];
+    lastRequestText = lines.join("\n");
+    var subject = "[출강 요청] " + org.value.trim() + " · " + topic.value;
+
+    confirmSummary.textContent = lastRequestText;
+    confirmPanel.hidden = false;
+    copyStatus.textContent = "";
+    confirmPanel.scrollIntoView({behavior:"smooth", block:"nearest"});
+
+    var mailLink = document.createElement("a");
+    mailLink.href = "mailto:gyo6@kakao.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(lastRequestText);
+    document.body.appendChild(mailLink);
+    mailLink.click();
+    document.body.removeChild(mailLink);
+  });
+
+  document.getElementById("copyRequest").addEventListener("click", function(){
+    function done(){ copyStatus.textContent = "요청 내용을 복사했습니다. 메일에 붙여넣어 보내 주세요."; }
+    function fail(){ copyStatus.textContent = "복사에 실패했습니다. 위 내용을 직접 선택해 복사해 주세요."; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastRequestText).then(done, fail);
+    }else{
+      var ta = document.createElement("textarea");
+      ta.value = lastRequestText;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand("copy") ? done() : fail(); }catch(err){ fail(); }
+      document.body.removeChild(ta);
+    }
+  });
+})();
+</script>
+</body>
+</html>
